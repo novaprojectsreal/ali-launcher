@@ -1,0 +1,17 @@
+oyna.ejdermc.com.tr {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+	}
+	@auth path /api/v1/auth/*
+	handle @auth {
+		reverse_proxy 127.0.0.1:8765 {
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Forwarded-Proto https
+		}
+	}
+	handle {
+		respond 404
+	}
+}

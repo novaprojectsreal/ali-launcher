@@ -1,0 +1,1 @@
+src-tauri/resources/horizon/horizon-windows-x64/horizon-client.exe filter=lfs diff=lfs merge=lfs -text

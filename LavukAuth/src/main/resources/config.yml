@@ -1,0 +1,15 @@
+http:
+  # Must stay loopback-only. Expose HTTPS through Nginx or Caddy.
+  host: "127.0.0.1"
+  port: 8765
+  session-seconds: 900
+  # Set true only when the loopback listener is reachable exclusively through
+  # a trusted reverse proxy that overwrites X-Forwarded-For.
+  trust-proxy-headers: true
+
+security:
+  challenge-seconds: 60
+  ip-attempts-per-minute: 12
+  account-attempts-per-window: 5
+  account-window-seconds: 300
+

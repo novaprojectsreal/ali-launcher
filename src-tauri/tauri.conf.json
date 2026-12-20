@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ali Launcher",
+  "version": "0.1.0",
+  "identifier": "com.lavuk.launcher",
+  "build": {
+    "beforeDevCommand": "npm.cmd run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm.cmd run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Ali Launcher",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 980,
+        "minHeight": 650,
+        "decorations": false,
+        "transparent": false,
+        "backgroundColor": "#100d14"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: data: https://*.minecraft.net https://textures.minecraft.net; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost https://piston-meta.mojang.com https://launcher.mojang.com https://libraries.minecraft.net https://resources.download.minecraft.net"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": [
+      "resources/horizon/horizon-windows-x64/horizon-client.exe",
+      "resources/horizon/horizon-windows-x64/horizon-prepare.exe",
+      "resources/horizon/horizon-windows-x64/horizon-wasm-std.wasm",
+      "resources/horizon/horizon-windows-x64/dxcompiler.dll",
+      "resources/horizon/horizon-windows-x64/research-lock.json",
+      "resources/horizon/horizon-windows-x64/LICENSE",
+      "resources/horizon/horizon-windows-x64/PLAY.txt",
+      "resources/horizon/horizon-windows-x64/DXC-LICENSE-LLVM.txt",
+      "resources/horizon/horizon-windows-x64/DXC-LICENSE-MS.txt",
+      "resources/horizon/horizon-windows-x64/DXC-NOTICE.txt"
+    ],
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}
